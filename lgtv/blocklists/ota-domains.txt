@@ -1,0 +1,24 @@
+# LG webOS TV - firmware update (OTA) endpoints
+# -----------------------------------------------------------------------------
+# These are the endpoints the Homebrew Channel project itself blocks when you
+# enable its "block updates" flag, so they are the well-tested minimum:
+#   snu.lge.com      update check / "new firmware available" notification
+#   su.lge.com       firmware download (HTTP)
+#   su-ssl.lge.com   firmware download (HTTPS)
+#   snu-dev.lge.com  dev-channel endpoint
+#   su-dev.lge.com   dev-channel endpoint
+#
+# NOT included on purpose:
+#   nsu.lge.com      also used by OTA on recent firmware, but field reports say
+#                    blocking it can break Content Store search / app updates.
+#                    Add it only if updates still land (README -> "Tradeoffs").
+#
+# HARD LIMITATION: hosts/DNS blocking cannot stop the hardcoded fallback
+# IP baked into /usr/sbin/update (156.147.69.32:8080). Only a router/firewall
+# rule can. See README, "Layer 1: router".
+
+snu.lge.com
+su.lge.com
+su-ssl.lge.com
+snu-dev.lge.com
+su-dev.lge.com

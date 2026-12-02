@@ -1,0 +1,87 @@
+# LG webOS TV - telemetry / tracking / ad domains (safe tier)
+# -----------------------------------------------------------------------------
+# Bare domain per line. Consumed by scripts/10-lockdown.sh (which emits
+# "0.0.0.0 <domain>" and "::1 <domain>" hosts entries) and mirrored in
+# dnsmasq-lg-telemetry.conf for router-level blocking.
+#
+# "Safe tier" means: blocking these does not break the Content Store, app
+# installs, or voice *control* (local). It does break LG ad overlays,
+# recommendations, ACR, SDN telemetry, crash upload, AI/LLM endpoints and
+# sports/promo nudges -- which is the point.
+#
+# Deliberately NOT here (see README "Tradeoffs"):
+#   lgtvcommon.com (apex)   - wildcard only in DNS, breaks nothing on hosts
+#   *.lgtviot.com / *.lgthinq.com - ThinQ app / IoT pairing
+#   lgsmartweb.com          - voice *search* backend
+#   *.lgtvsdp.com / *.lgappstv.com - Content Store / app installs
+#   nsu.lge.com             - optional OTA endpoint, see ota-domains.txt
+#   lge.com wholesale       - kills the store and other legit services
+#
+# Provenance: on-device recon maps (server_addr_version.conf), binary strings,
+# and the community lists cited in README.md. Observed live on OLED65G5 /
+# webOS 10.2.1 (2026-08), plus webosbrew + level1techs field reports.
+
+# --- SDN / SDX: the primary phone-home channel (sdx) ------------------------
+nextlgsdp.com
+ibs.nextlgsdp.com
+ibsstat.nextlgsdp.com
+rdx2.nextlgsdp.com
+ae.nextlgsdp.com
+au.nextlgsdp.com
+ca.nextlgsdp.com
+de.nextlgsdp.com
+ae.rdx2.nextlgsdp.com
+au.rdx2.nextlgsdp.com
+de.ibs.nextlgsdp.com
+
+# --- CDP: recommendations, home provisioning, "nudges", ad beacons ----------
+cdpbeacon.lgtvcommon.com
+cdplauncher.lgtvcommon.com
+cdpsvc.lgtvcommon.com
+cpauth.lgtvcommon.com
+recommend.lgtvcommon.com
+homeprv.lgtvcommon.com
+nudge.lgtvcommon.com
+service.lgtvcommon.com
+ads.lgtvcommon.com
+aic.ads.lgtvcommon.com
+lgchhomeapp.lgtvcommon.com
+wiseconfig.lgtvcommon.com
+netflixvoice.lgtvcommon.com
+pnv.lgtvcommon.com
+qcardservice.lgtvcommon.com
+wiseresource.lgtvcommon.com
+rdl.lgtvcommon.com
+
+# --- Ad serving (admanager polls ~every 60 s) -------------------------------
+info.lgsmartad.com
+lgsmartad.com
+ad.lgappstv.com
+adsdtvc.com
+smart.adtvc.app
+alphonso.tv
+ueiwsp.com
+www.ueiwsp.com
+
+# --- AI / LLM platform (com.webos.app.aiplatform) ---------------------------
+ngfts.lge.com
+kic-ngfts.lge.com
+eic-ngfts.lge.com
+aic-ngfts.lge.com
+qt2-ngfts.lge.com
+kic-gfts.lge.com
+eic-gfts.lge.com
+aic-gfts.lge.com
+gfts.lge.com
+initscr.lge.com
+
+# --- Misc LG service endpoints seen in telemetry strings --------------------
+lggalleryplus.com
+lgechannel.com
+bss.lgechannel.com
+lgunifiedsmart.com
+fms.lgunifiedsmart.com
+tv.wiselg.com
+lgshopsvc.lgappstv.com
+am.lge.com
+lgtvonline.lge.com

@@ -1,0 +1,16 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+# Credentials and device-specific state: never commit these
+lgtv/tools/client-key
+lgtv/vendor/*/
+*.key
+*_ed25519*
+keys/
+.env
+firetv/backup/
+
+# Build output and tool caches
+firetv/bt-button/build/
+.uvcache/
